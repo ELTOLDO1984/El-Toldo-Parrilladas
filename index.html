@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EL TOLDO — Parrilladas & Cocina Chilena | Carta Digital</title>
+
+  <!-- Google Fonts: Playfair Display (clásica) + Plus Jakarta Sans (legible en móvil) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF5EC',
+            burgundy: {
+              DEFAULT: '#732232',
+              dark: '#591825',
+              light: '#F4E6E9',
+            },
+            charcoal: '#26201E',
+            muted: '#6E615B',
+            gold: {
+              DEFAULT: '#B6894A',
+              light: '#F7EFE2',
+            },
+            warmborder: '#E6DAC8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ocultar barra de scroll horizontal en las pestañas de categorías */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-charcoal font-sans antialiased selection:bg-burgundy/15 selection:text-burgundy min-h-screen pb-28">
+
+  <!-- ===================================================================== -->
+  <!-- ENCABEZADO / HERO INSPIRADO EN LA CARTA FÍSICA                         -->
+  <!-- ===================================================================== -->
+  <header class="pt-5 pb-4 px-4">
+    <div class="max-w-2xl mx-auto bg-white/80 border border-warmborder rounded-2xl p-1.5 shadow-sm">
+      <div class="border border-burgundy/25 rounded-xl px-4 py-5 text-center relative overflow-hidden">
+        <!-- Año de fundación -->
+        <div class="flex items-center justify-center gap-3 text-xs tracking-[0.25em] text-gold font-semibold uppercase mb-1">
+          <span class="w-8 h-[1px] bg-gold/60"></span>
+          <span>1984</span>
+          <span class="w-8 h-[1px] bg-gold/60"></span>
+        </div>
+
+        <!-- Nombre del restaurante -->
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-wider text-burgundy leading-tight">
+          EL TOLDO
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="font-serif italic text-base sm:text-lg text-charcoal/90 mt-1">
+          Parrilladas &amp; Cocina Chilena
+        </p>
+
+        <!-- Emblema SVG: Tenedores parrilleros y llama -->
+        <div class="mt-3 flex items-center justify-center" aria-hidden="true">
+          <svg width="210" height="24" viewBox="0 0 210 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full">
+            <!-- Tenedor izquierdo -->
+            <path d="M8 12C15 12 20 8 28 8C31 8 34 9.5 36 11H84C85.5 11 86.5 11.4 86.5 12C86.5 12.6 85.5 13 84 13H36C34 14.5 31 16 28 16C20 16 15 12 8 12Z" fill="#26201E"/>
+            <path d="M12 12C18 10.2 22 9.5 28 9.5C30 9.5 32 10.5 33 12C32 13.5 30 14.5 28 14.5C22 14.5 18 13.8 12 12Z" fill="#FAF5EC"/>
+            <!-- Llama central -->
+            <path d="M105 3C105 3 111 8.2 111 13.5C111 16.8 108.3 19.5 105 19.5C101.7 19.5 99 16.8 99 13.5C99 11.6 99.9 9.8 101 8.5C101 10.2 101.8 11.2 102.6 11.2C102.2 8.8 103.2 5.4 105 3Z" fill="#732232"/>
+            <path d="M105 11.5C105 11.5 107.6 13.7 107.6 16C107.6 17.4 106.4 18.6 105 18.6C103.6 18.6 102.4 17.4 102.4 16C102.4 14.6 103.6 12.8 105 11.5Z" fill="#B6894A"/>
+            <!-- Tenedor derecho -->
+            <path d="M202 12C195 12 190 8 182 8C179 8 176 9.5 174 11H126C124.5 11 123.5 11.4 123.5 12C123.5 12.6 124.5 13 126 13H174C176 14.5 179 16 182 16C190 16 195 12 202 12Z" fill="#26201E"/>
+            <path d="M198 12C192 10.2 188 9.5 182 9.5C180 9.5 178 10.5 177 12C178 13.5 180 14.5 182 14.5C188 14.5 192 13.8 198 12Z" fill="#FAF5EC"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN FIJA (BUSCADOR + CATEGORÍAS)                       -->
+  <!-- ===================================================================== -->
+  <nav class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-warmborder shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
+      <!-- Buscador en tiempo real -->
+      <div class="relative">
+        <span class="absolute inset-y-0 left-3.5 flex items-center text-muted pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/>
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar platos, tragos, vinos..."
+          autocomplete="off"
+          class="w-full pl-10 pr-10 py-2.5 bg-white border border-warmborder rounded-xl text-sm text-charcoal placeholder:text-muted/75 focus:outline-none focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="Limpiar búsqueda"
+          class="hidden absolute inset-y-0 right-2.5 flex items-center justify-center w-8 text-muted hover:text-burgundy"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pestañas horizontales de categorías -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Categorías de la carta">
+        <!-- Se renderizan dinámicamente -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL DE LA CARTA                                        -->
+  <!-- ===================================================================== -->
+  <main id="menuContainer" class="max-w-2xl mx-auto px-4 pt-5 space-y-8">
+    <!-- Se renderiza dinámicamente desde MENU_DATA -->
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="max-w-2xl mx-auto px-4 pt-10 pb-6 text-center text-xs text-muted space-y-1.5">
+    <div class="w-12 h-[1px] bg-warmborder mx-auto mb-3"></div>
+    <p class="font-serif text-sm text-burgundy font-semibold">EL TOLDO · Desde 1984</p>
+    <p>Todos los precios están expresados en Pesos Chilenos (CLP) e incluyen IVA.</p>
+    <p class="text-[11px] text-muted/80">La calculadora "Mi Pedido" es solo una referencia para estimar tu cuenta en mesa.</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA FLOTANTE INFERIOR (MI PEDIDO / CUENTA ESTIMADA)                  -->
+  <!-- ===================================================================== -->
+  <div id="floatingBar" class="fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none transition-all duration-300 translate-y-28 opacity-0">
+    <div class="max-w-2xl mx-auto pointer-events-auto">
+      <button
+        id="openCartBtn"
+        type="button"
+        class="w-full bg-burgundy hover:bg-burgundy-dark active:scale-[0.99] text-white rounded-2xl px-4 py-3.5 shadow-xl shadow-burgundy/25 flex items-center justify-between transition"
+      >
+        <div class="flex items-center gap-3">
+          <span id="floatingCount" class="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg bg-white/20 font-bold text-sm">
+            0
+          </span>
+          <div class="text-left">
+            <p class="text-sm font-semibold leading-tight">Mi Pedido / Cuenta Estimada</p>
+            <p class="text-[11px] text-white/80">Toca para ver detalle y dividir</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="floatingTotal" class="font-bold text-base tracking-tight">$0</span>
+          <svg class="w-4 h-4 text-white/80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL / BOTTOM SHEET: DETALLE DE CUENTA ESTIMADA                       -->
+  <!-- ===================================================================== -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="cartModalTitle">
+    <!-- Fondo oscuro -->
+    <div id="cartBackdrop" class="absolute inset-0 bg-charcoal/55 backdrop-blur-[2px] transition-opacity"></div>
+
+    <!-- Contenedor inferior -->
+    <div class="absolute inset-x-0 bottom-0 max-w-2xl mx-auto bg-parchment rounded-t-3xl shadow-2xl border-t border-warmborder max-h-[88vh] flex flex-col">
+      <!-- Indicador de arrastre -->
+      <div class="flex justify-center pt-3 pb-1">
+        <div class="w-10 h-1.5 rounded-full bg-warmborder"></div>
+      </div>
+
+      <!-- Cabecera del modal -->
+      <div class="px-5 py-3 border-b border-warmborder flex items-center justify-between">
+        <div>
+          <h2 id="cartModalTitle" class="font-serif text-xl font-bold text-burgundy">Mi Pedido Estimado</h2>
+          <p class="text-xs text-muted">Calcula tu cuenta antes de pedir al garzón</p>
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          aria-label="Cerrar"
+          class="w-9 h-9 rounded-full bg-white border border-warmborder flex items-center justify-center text-charcoal hover:text-burgundy transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista de productos seleccionados -->
+      <div id="cartItemsList" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <!-- Se renderiza dinámicamente -->
+      </div>
+
+      <!-- Resumen de totales y divisor de cuenta -->
+      <div class="bg-white border-t border-warmborder px-5 py-4 space-y-3 rounded-b-none">
+        <!-- Subtotal -->
+        <div class="flex items-center justify-between text-sm text-muted">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold text-charcoal">$0</span>
+        </div>
+
+        <!-- Propina sugerida 10% -->
+        <div class="flex items-center justify-between text-sm">
+          <label for="tipToggle" class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input
+              id="tipToggle"
+              type="checkbox"
+              checked
+              class="w-4 h-4 accent-burgundy rounded cursor-pointer"
+            />
+            <span class="text-charcoal font-medium">Propina sugerida (10%)</span>
+          </label>
+          <span id="cartTip" class="font-semibold text-charcoal">$0</span>
+        </div>
+
+        <!-- Total Final -->
+        <div class="flex items-center justify-between pt-2 border-t border-warmborder/80">
+          <span class="font-serif text-lg font-bold text-burgundy">Total Final</span>
+          <span id="cartFinalTotal" class="text-xl font-bold text-burgundy">$0</span>
+        </div>
+
+        <!-- Divisor de cuenta por personas -->
+        <div class="bg-parchment border border-warmborder rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm">
+            <p class="font-semibold text-charcoal">Dividir cuenta</p>
+            <p id="perPersonAmount" class="text-burgundy font-bold text-sm">$0 por persona</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="splitMinusBtn"
+              type="button"
+              aria-label="Restar persona"
+              class="w-8 h-8 rounded-lg bg-white border border-warmborder flex items-center justify-center font-bold text-charcoal hover:border-burgundy active:scale-95 transition"
+            >−</button>
+            <span id="splitCount" class="min-w-[24px] text-center font-bold text-sm">1</span>
+            <button
+              id="splitPlusBtn"
+              type="button"
+              aria-label="Sumar persona"
+              class="w-8 h-8 rounded-lg bg-white border border-warmborder flex items-center justify-center font-bold text-charcoal hover:border-burgundy active:scale-95 transition"
+            >+</button>
+          </div>
+        </div>
+
+        <!-- Botón vaciar lista -->
+        <div class="flex items-center justify-between pt-1">
+          <button
+            id="clearCartBtn"
+            type="button"
+            class="text-xs font-semibold text-muted hover:text-burgundy underline underline-offset-2 py-1.5"
+          >
+            Vaciar lista
+          </button>
+          <button
+            id="continueBrowsingBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-sm font-semibold transition"
+          >
+            Seguir viendo la carta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATOS DE LA CARTA Y LÓGICA INTERACTIVA                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * MENU_DATA — ESTRUCTURA EDITABLE DE LA CARTA DE "EL TOLDO"
+     * =========================================================================
+     * Para actualizar un precio o agregar un plato en el futuro, solo edita
+     * los valores de este arreglo. Los precios van como números enteros (CLP).
+     */
+    const MENU_DATA = [
+      {
+        id: 'parrilladas',
+        title: 'Parrilladas',
+        subcategories: [
+          {
+            title: null,
+            items: [
+              {
+                id: 'parr-2-3',
+                name: 'Parrillada para 2 a 3',
+                desc: '4 cortes de vacuno, 2 chuletas, 1 prieta, 1 longaniza y papas cocidas.',
+                price: 55500,
+              },
+              {
+                id: 'parr-3-5',
+                name: 'Parrillada para 3 a 5',
+                desc: '6 cortes de vacuno, 3 chuletas, 2 prietas, 2 longanizas y papas cocidas.',
+                price: 79000,
+              },
+              {
+                id: 'parr-4-6',
+                name: 'Parrillada para 4 a 6',
+                desc: '8 cortes de vacuno, 4 chuletas, 2 prietas, 2 longanizas y papas cocidas.',
+                price: 95000,
+              },
+              {
+                id: 'parr-pollo-5',
+                name: 'Parrillada con pollo para 5',
+                desc: '4 trozos de vacuno, medio pollo, 3 chuletas, 3 longanizas y papas cocidas.',
+                price: 78000,
+              },
+              {
+                id: 'parr-carne-6',
+                name: 'Parrillada de carne para 6',
+                desc: '6 cortes de lomo liso y 6 cortes de lomo vetado acompañado de papas cocidas.',
+                price: 98000,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'carnes-pollo',
+        title: 'Carnes & Pollo',
+        subcategories: [
+          {
+            title: 'Carnes finas',
+            items: [
+              { id: 'cf-lomo-liso', name: 'Lomo liso 300 g', price: 15500 },
+              { id: 'cf-lomo-pobre', name: 'Lomo pobre (Liso o Vetado)', price: 19500 },
+              { id: 'cf-lomo-vasca', name: 'Lomo vasca (Liso o Vetado)', price: 20500 },
+              { id: 'cf-lomo-chorizo', name: 'Lomo chorizo 400 g (Liso)', price: 19500 },
+              { id: 'cf-lomo-vetado', name: 'Lomo vetado 350 g', price: 18500 },
+              { id: 'cf-filete-medallon', name: 'Filete medallón 300 g', price: 18500 },
+              { id: 'cf-filete-champinon', name: 'Filete Champiñón', price: 20500 },
+              { id: 'cf-filete-pobre', name: 'Filete a lo pobre', price: 20500 },
+              { id: 'cf-porterhouse', name: 'Porterhouse 500 g', price: 23500 },
+              { id: 'cf-fierrito', name: 'Fierrito (Liso)', price: 15500 },
+              { id: 'cf-escalopa-milanesa', name: 'Escalopa milanesa (Liso)', price: 15500 },
+              { id: 'cf-escalopa-kaiser', name: 'Escalopa Kaiser (Liso)', price: 18500 },
+            ],
+          },
+          {
+            title: 'Cerdo e interiores',
+            items: [
+              { id: 'ci-chuletas', name: 'Chuletas de cerdo (par)', price: 9500 },
+              { id: 'ci-costillar', name: 'Costillar de cerdo 500 gr.', price: 15500 },
+              { id: 'ci-arrollado', name: 'Arrollado con agregado', price: 14500 },
+              { id: 'ci-pernil', name: 'Pernil con agregado', price: 14500 },
+              { id: 'ci-ubres', name: 'Porción de ubres', price: 8500 },
+              { id: 'ci-chunchules', name: 'Porción de chunchules', price: 8500 },
+              { id: 'ci-mollejas', name: 'Porción de Mollejas', price: 8500 },
+              { id: 'ci-longanizas', name: 'Porción longanizas artesanales', price: 5900 },
+              { id: 'ci-prietas', name: 'Porción de prietas', price: 5900 },
+            ],
+          },
+          {
+            title: 'Pollo',
+            items: [
+              { id: 'po-trutro', name: 'Cuarto pollo trutro', price: 7200 },
+              { id: 'po-pechuga', name: 'Cuarto pollo pechuga', price: 7600 },
+              { id: 'po-medio', name: 'Medio pollo', price: 15500 },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'cocina-chilena',
+        title: 'Cocina Chilena',
+        subcategories: [
+          {
+            title: 'Especialidades de la casa',
+            items: [
+              { id: 'cc-pastel-choclo', name: 'Pastel de choclo', price: 12900 },
+              { id: 'cc-cazuela-vacuno', name: 'Cazuela vacuno Asado Tira', price: 12500 },
+              { id: 'cc-cazuela-ave', name: 'Cazuela de ave', price: 11500 },
+              { id: 'cc-plateada', name: 'Plateada 250 gr.', price: 11500 },
+              { id: 'cc-porotos', name: 'Porotos granados', price: 9500 },
+              { id: 'cc-porotos-asado', name: 'Porotos granados c/ asado (Liso o Vetado)', price: 11200 },
+              { id: 'cc-pan-amasado', name: 'Kilo de pan amasado', price: 4000 },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'entradas-ensaladas',
+        title: 'Entradas & Ensaladas',
+        subcategories: [
+          {
+            title: 'Entradas',
+            items: [
+              { id: 'ent-consome', name: 'Consomé de ave', price: 4900 },
+              { id: 'ent-empanada', name: 'Empanada de la casa', price: 4200 },
+              { id: 'ent-palta-reina', name: 'Palta reina / York', price: 5800 },
+              { id: 'ent-entremes', name: 'Entremés individual', price: 5800 },
+              { id: 'ent-papas-champi', name: 'Papas Champi', price: 5700 },
+            ],
+          },
+          {
+            title: 'Ensaladas',
+            callout: {
+              label: 'Vegetales ofrecidos',
+              text: 'Apio, palta, palmito, pepino, lechuga, cebolla, tomate, zanahoria, brócoli, poroto verde, betarraga, choclo, arvejas, habas, berros, espárrago.',
+            },
+            items: [
+              { id: 'ens-tradicional', name: 'Ensalada Individual Tradicional', price: 5600 },
+              { id: 'ens-palta', name: 'Ensalada Individual con palta', price: 5900 },
+              { id: 'ens-palmito', name: 'Ensalada Individual con palmito', price: 5900 },
+              { id: 'ens-palmito-palta', name: 'Ensalada Individual c/ palmito y palta', price: 6200 },
+              {
+                id: 'ens-vegetariano',
+                name: 'Vegetariano campesino',
+                desc: 'Mix de verduras acompañadas de palmito, palta, queso fresco, huevo duro, papas salteadas, aceitunas y camote.',
+                price: 10500,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'acompanamientos',
+        title: 'Acompañamientos',
+        subcategories: [
+          {
+            title: null,
+            items: [
+              { id: 'ac-arroz', name: 'Arroz', price: 3800 },
+              { id: 'ac-arroz-prim', name: 'Arroz primavera', price: 4500 },
+              { id: 'ac-papas-cocidas', name: 'Papas cocidas', price: 3200 },
+              { id: 'ac-papas-fritas', name: 'Papas fritas o doradas', price: 4600 },
+              { id: 'ac-pure', name: 'Puré de papas', price: 4600 },
+              { id: 'ac-pure-picante', name: 'Puré picante', price: 4900 },
+              { id: 'ac-papas-mayo', name: 'Papas mayo', price: 4800 },
+              { id: 'ac-papas-duquesa', name: 'Papas duquesa artesanales', price: 4900 },
+              { id: 'ac-papas-salteadas', name: 'Papas salteadas', price: 5500 },
+              { id: 'ac-choclo-crema', name: 'Choclo a la crema', price: 5500 },
+              { id: 'ac-salsa-champ', name: 'Salsa de champiñones', price: 5700 },
+              { id: 'ac-champ-salt', name: 'Champiñones salteados', price: 5700 },
+              { id: 'ac-agregado-pobre', name: 'Agregado a lo pobre', price: 7200 },
+              { id: 'ac-huevos', name: 'Par de huevos fritos', price: 2100 },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'aperitivos-cervezas',
+        title: 'Aperitivos & Cervezas',
+        subcategories: [
+          {
+            title: 'Aperitivos',
+            items: [
+              {
+                id: 'ap-pisco-sour',
+                name: 'Pisco Sour',
+                variants: [
+                  { label: 'Normal', price: 5500 },
+                  { label: 'Doble', price: 8800 },
+                ],
+              },
+              {
+                id: 'ap-pisco-sour-esp',
+                name: 'Pisco Sour Especial',
+                variants: [
+                  { label: 'Normal', price: 6600 },
+                  { label: 'Doble', price: 9200 },
+                ],
+              },
+              { id: 'ap-pisco-toldo', name: 'Pisco del Toldo 40°', price: 7500 },
+              {
+                id: 'ap-mango-sour',
+                name: 'Mango sour',
+                variants: [
+                  { label: 'Normal', price: 6600 },
+                  { label: 'Doble', price: 8900 },
+                ],
+              },
+              { id: 'ap-mojito', name: 'Mojito cubano', price: 7800 },
+              { id: 'ap-daikiri', name: 'Daikiri sabores', price: 6900 },
+              { id: 'ap-aperol', name: 'Aperol Spritz', price: 7500 },
+              { id: 'ap-ramazzotti', name: 'Ramazzotti Spritz', price: 7500 },
+              { id: 'ap-mule', name: 'Moscatel / London / Moscow Mule', price: 7800 },
+              { id: 'ap-caipirina', name: 'Caipiriña / Caipiroska', price: 6900 },
+              { id: 'ap-margarita', name: 'Tequila margarita', price: 6900 },
+              {
+                id: 'ap-primavera',
+                name: 'Primavera',
+                variants: [
+                  { label: 'Sin licor', price: 4900 },
+                  { label: 'Con licor', price: 6200 },
+                ],
+              },
+              { id: 'ap-whisky-sour', name: 'Whisky Sour (Et. Roja)', price: 7900 },
+              { id: 'ap-amaretto', name: 'Amaretto Sour', price: 6500 },
+              {
+                id: 'ap-vaina',
+                name: 'Vaina',
+                variants: [
+                  { label: 'Normal', price: 5500 },
+                  { label: 'Doble', price: 8200 },
+                ],
+              },
+              { id: 'ap-martini', name: 'Martini', price: 6800 },
+              { id: 'ap-jager', name: 'Jägermeister', price: 6500 },
+              { id: 'ap-tom-collins', name: 'Tom Collins', price: 7200 },
+              {
+                id: 'ap-campari',
+                name: 'Campari c/ Tónica',
+                variants: [
+                  { label: 'Normal', price: 6900 },
+                  { label: 'Corto', price: 5500 },
+                ],
+              },
+              {
+                id: 'ap-vodka-naranja',
+                name: 'Vodka naranja',
+                variants: [
+                  { label: 'Normal', price: 6900 },
+                  { label: 'Corto', price: 5500 },
+                ],
+              },
+              {
+                id: 'ap-adelc',
+                name: 'A. del C. 35° c/ bebida',
+                variants: [
+                  { label: 'Normal', price: 6900 },
+                  { label: 'Corto', price: 5000 },
+                ],
+              },
+              {
+                id: 'ap-cuba-libre',
+                name: 'Cuba libre',
+                variants: [
+                  { label: 'Normal', price: 6900 },
+                  { label: 'Corto', price: 5200 },
+                ],
+              },
+              {
+                id: 'ap-johnnie-walker',
+                name: 'Whisky Johnnie Walker',
+                variants: [
+                  { label: 'Etiqueta Roja', price: 6900 },
+                  { label: 'Etiqueta Negra', price: 7900 },
+                ],
+              },
+            ],
+          },
+          {
+            title: 'Especialidades de la casa (Tragos)',
+            items: [
+              {
+                id: 'tr-borgona-500',
+                name: 'Borgoña / Clery 500 cc',
+                desc: 'Frutilla y Chirimoya (temporada)',
+                price: 8500,
+              },
+              {
+                id: 'tr-borgona-1l',
+                name: 'Borgoña / Clery 1 litro',
+                desc: 'Frutilla y Chirimoya (temporada)',
+                price: 15500,
+              },
+              {
+                id: 'tr-terremoto',
+                name: 'Terremoto 500 cc',
+                desc: 'Helado piña al agua y pipeño de Chillán',
+                price: 8500,
+              },
+            ],
+          },
+          {
+            title: 'Cervezas',
+            items: [
+              { id: 'cer-cristal-cero', name: 'Cristal Cero', price: 4100 },
+              { id: 'cer-royal-heineken', name: 'Royal, Heineken', price: 4100 },
+              { id: 'cer-corona-sol', name: 'Corona extra - Sol', price: 4800 },
+              { id: 'cer-austral', name: 'Austral - variedades', price: 5500 },
+              { id: 'cer-kunstmann', name: 'Kunstmann - variedades', price: 5500 },
+              {
+                id: 'cer-michelada',
+                name: 'Michelada',
+                desc: 'Limón, sal, merkén, tabasco, salsa inglesa, pimienta.',
+                price: 1900,
+              },
+              { id: 'cer-mojito-corona', name: 'Mojito Corona', price: 7500 },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'bebidas-jugos',
+        title: 'Bebidas & Jugos',
+        subcategories: [
+          {
+            title: 'Bebidas y Jugos naturales',
+            items: [
+              { id: 'bj-jugos', name: 'Jugos Naturales (450 cc)', price: 5300 },
+              { id: 'bj-limonada-sola', name: 'Limonada sola (450 cc)', price: 5100 },
+              {
+                id: 'bj-limonada-sabor',
+                name: 'Limonada saborizada (450 cc)',
+                desc: 'Menta Jengibre, Pepino Menta o Albahaca.',
+                price: 5300,
+              },
+              { id: 'bj-bebida', name: 'Bebida 350 cc', price: 3100 },
+              { id: 'bj-agua', name: 'Agua mineral', price: 2900 },
+              { id: 'bj-nectar', name: 'Néctar Andina', price: 3100 },
+              { id: 'bj-redbull', name: 'Red Bull', price: 3800 },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'vinos',
+        title: 'Vinos',
+        subcategories: [
+          {
+            title: 'Viña Miguel Torres',
+            items: [
+              { id: 'vmt-lapostolle', name: 'Casa Lapostolle', variants: [{ label: '750 cc', price: 21500 }] },
+              {
+                id: 'vmt-sd-cs',
+                name: 'Santa Digna Cabernet Sauvignon',
+                variants: [
+                  { label: '750 cc', price: 19500 },
+                  { label: '375 cc', price: 9900 },
+                ],
+              },
+              {
+                id: 'vmt-sd-car',
+                name: 'Santa Digna Carmènere',
+                variants: [
+                  { label: '750 cc', price: 19500 },
+                  { label: '375 cc', price: 9900 },
+                ],
+              },
+              {
+                id: 'vmt-sd-mer',
+                name: 'Santa Digna Merlot',
+                variants: [
+                  { label: '750 cc', price: 19500 },
+                  { label: '375 cc', price: 9900 },
+                ],
+              },
+              {
+                id: 'vmt-sd-sb',
+                name: 'Santa Digna Sauvignon Blanc',
+                variants: [
+                  { label: '750 cc', price: 19500 },
+                  { label: '375 cc', price: 9900 },
+                ],
+              },
+              {
+                id: 'vmt-sd-pn',
+                name: 'Santa Digna Pinot Noir',
+                variants: [{ label: '750 cc', price: 19500 }],
+              },
+              {
+                id: 'vmt-mulas',
+                name: 'Las Mulas (orgánico) Carmènere',
+                variants: [{ label: '750 cc', price: 17500 }],
+              },
+              { id: 'vmt-botellin', name: 'Botellín Santa Digna 175 cc', price: 5900 },
+              {
+                id: 'vmt-estelado',
+                name: 'Estelado (espumante)',
+                variants: [{ label: '750 cc', price: 16000 }],
+              },
+            ],
+          },
+          {
+            title: 'Viña Concha y Toro',
+            items: [
+              {
+                id: 'vct-marques',
+                name: 'Marqués Casa Concha',
+                variants: [{ label: '750 cc', price: 23500 }],
+              },
+              {
+                id: 'vct-casillero',
+                name: 'Casillero del Diablo',
+                variants: [
+                  { label: '750 cc', price: 16500 },
+                  { label: '375 cc', price: 8800 },
+                ],
+              },
+              {
+                id: 'vct-gran-res',
+                name: 'Gran reserva orgánico',
+                variants: [{ label: '750 cc', price: 17500 }],
+              },
+              { id: 'vct-botellin', name: 'Botellín 175 cc', price: 3800 },
+              {
+                id: 'vct-emiliana',
+                name: 'Santa Emiliana',
+                variants: [
+                  { label: '750 cc', price: 9500 },
+                  { label: '375 cc', price: 6300 },
+                ],
+              },
+            ],
+          },
+          {
+            title: 'Viña Carmen y Viña Santa Rita',
+            items: [
+              {
+                id: 'vcs-medalla-real',
+                name: 'Medalla Real',
+                variants: [{ label: '750 cc', price: 15500 }],
+              },
+              {
+                id: 'vcs-tres-medallas',
+                name: 'Tres Medallas',
+                variants: [
+                  { label: '750 cc', price: 9900 },
+                  { label: '375 cc', price: 6900 },
+                ],
+              },
+              {
+                id: 'vcs-margaux',
+                name: 'Carmen Margaux',
+                variants: [
+                  { label: '750 cc', price: 9900 },
+                  { label: '375 cc', price: 6900 },
+                ],
+              },
+              {
+                id: 'vcs-rhin',
+                name: 'Carmen Rhin',
+                variants: [
+                  { label: '750 cc', price: 9900 },
+                  { label: '375 cc', price: 6900 },
+                ],
+              },
+            ],
+          },
+          {
+            title: 'Especialidades en vino',
+            items: [
+              {
+                id: 've-borgona-500',
+                name: 'Borgoña / Clery 500 cc',
+                desc: 'Frutilla y Chirimoya (temporada)',
+                price: 8500,
+              },
+              {
+                id: 've-borgona-1l',
+                name: 'Borgoña / Clery 1 litro',
+                desc: 'Frutilla y Chirimoya (temporada)',
+                price: 15500,
+              },
+              {
+                id: 've-terremoto',
+                name: 'Terremoto 500 cc',
+                desc: 'Helado piña al agua y pipeño de Chillán',
+                price: 8500,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'postres-cafeteria',
+        title: 'Postres & Cafetería',
+        subcategories: [
+          {
+            title: 'Postres de la casa',
+            items: [
+              {
+                id: 'pos-charrua',
+                name: 'Copa Charrúa',
+                desc: 'Copa de macedonia natural con tres sabores de helado a elección, galletas y salsa de chocolate.',
+                price: 6800,
+              },
+              {
+                id: 'pos-celestino',
+                name: 'Panqueque Celestino',
+                desc: 'Panqueque relleno con manjar, espolvoreado con azúcar flor.',
+                price: 5700,
+              },
+              {
+                id: 'pos-imperial',
+                name: 'Panqueque Imperial',
+                desc: 'Panqueque relleno con manjar y dos sabores de helado a elección cubierto de crema y salsa de chocolate.',
+                price: 7500,
+              },
+              {
+                id: 'pos-serenense',
+                name: 'Panqueque Serenense',
+                desc: 'Panqueque relleno con manjar y papayas flambeadas en licor de naranja.',
+                price: 7900,
+              },
+              {
+                id: 'pos-sureno',
+                name: 'Panqueque Sureño',
+                desc: 'Panqueque relleno con manjar y frambuesas, espolvoreado con azúcar flor.',
+                price: 7900,
+              },
+              {
+                id: 'pos-marron',
+                name: 'Marrón Glacé',
+                desc: 'Postre de castañas con dos sabores de helado a elección cubierto de crema y coco rallado.',
+                price: 7200,
+              },
+              {
+                id: 'pos-tortilla-ron',
+                name: 'Tortilla al Ron',
+                desc: 'Brazo esponjoso humedecido y flambeado con Ron. Para dos personas.',
+                price: 15000,
+              },
+              { id: 'pos-leche-asada', name: 'Leche asada', price: 5800 },
+              { id: 'pos-mote', name: 'Mote con huesillos', price: 5500 },
+              { id: 'pos-macedonia', name: 'Macedonia natural', price: 4800 },
+              { id: 'pos-melon', name: 'Melón con helado', price: 4900 },
+            ],
+          },
+          {
+            title: 'Helados y otros',
+            callout: {
+              label: 'Sabores de helado',
+              text: 'Vainilla, lúcuma, frutilla, chocolate, piña, pasas al ron, chirimoya alegre, pistacho, mora crema, tres leches.',
+            },
+            items: [
+              { id: 'hel-copa-3', name: 'Copa helado tres sabores', price: 5900 },
+              { id: 'hel-cafe-helado', name: 'Café helado', price: 6500 },
+              { id: 'hel-banana', name: 'Banana Split', price: 6500 },
+              { id: 'hel-papayas-alm', name: 'Papayas en almíbar', price: 5700 },
+              { id: 'hel-papayas-alegres', name: 'Papayas alegres o tristes', price: 6200 },
+              { id: 'hel-duraznos', name: 'Duraznos al jugo', price: 4300 },
+              { id: 'hel-castanas', name: 'Castañas en almíbar', price: 5900 },
+              { id: 'hel-agr-crema', name: 'Agregado: Porción de crema', price: 1300 },
+              { id: 'hel-agr-choco', name: 'Agregado: Porción salsa de chocolate', price: 1300 },
+              { id: 'hel-agr-bolita', name: 'Agregado: Bolita de helado', price: 2500 },
+            ],
+          },
+          {
+            title: 'Bebidas calientes',
+            items: [
+              {
+                id: 'caf-nescafe',
+                name: 'Café (nescafé)',
+                variants: [{ label: 'Simple', price: 2900 }],
+              },
+              {
+                id: 'caf-expreso',
+                name: 'Café Expreso',
+                variants: [
+                  { label: 'Simple', price: 3500 },
+                  { label: 'Doble', price: 4500 },
+                ],
+              },
+              {
+                id: 'caf-cortado',
+                name: 'Café Cortado',
+                variants: [
+                  { label: 'Simple', price: 3800 },
+                  { label: 'Doble', price: 4800 },
+                ],
+              },
+              {
+                id: 'caf-capuchino',
+                name: 'Café Capuchino',
+                variants: [
+                  { label: 'Simple', price: 3900 },
+                  { label: 'Doble', price: 4900 },
+                ],
+              },
+              {
+                id: 'caf-te',
+                name: 'Té Variedades',
+                variants: [{ label: 'Simple', price: 3200 }],
+              },
+              {
+                id: 'caf-hierbas',
+                name: 'Agua de hierbas',
+                variants: [{ label: 'Simple', price: 2500 }],
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      activeCategory: 'all',
+      searchQuery: '',
+      cart: {}, // { key: { key, name, variantLabel, price, qty } }
+      includeTip: true,
+      splitPeople: 1,
+    };
+
+    // Referencias DOM
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const categoryPills = document.getElementById('categoryPills');
+    const menuContainer = document.getElementById('menuContainer');
+    const floatingBar = document.getElementById('floatingBar');
+    const floatingCount = document.getElementById('floatingCount');
+    const floatingTotal = document.getElementById('floatingTotal');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const cartModal = document.getElementById('cartModal');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const continueBrowsingBtn = document.getElementById('continueBrowsingBtn');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const tipToggle = document.getElementById('tipToggle');
+    const cartTip = document.getElementById('cartTip');
+    const cartFinalTotal = document.getElementById('cartFinalTotal');
+    const splitMinusBtn = document.getElementById('splitMinusBtn');
+    const splitPlusBtn = document.getElementById('splitPlusBtn');
+    const splitCount = document.getElementById('splitCount');
+    const perPersonAmount = document.getElementById('perPersonAmount');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function formatCLP(amount) {
+      return '$' + Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE PESTAÑAS DE CATEGORÍAS
+    // =========================================================================
+    function renderCategoryPills() {
+      const pills = [{ id: 'all', title: 'Todo' }, ...MENU_DATA.map((c) => ({ id: c.id, title: c.title }))];
+
+      categoryPills.innerHTML = pills
+        .map((pill) => {
+          const isActive = state.activeCategory === pill.id;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-cat="${pill.id}"
+              class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
+                isActive
+                  ? 'bg-burgundy text-white border-burgundy shadow-sm'
+                  : 'bg-white text-charcoal/85 border-warmborder hover:border-burgundy/50 hover:text-burgundy'
+              }"
+            >
+              ${escapeHtml(pill.title)}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL MENÚ
+    // =========================================================================
+    function renderMenu() {
+      const query = normalizeText(state.searchQuery.trim());
+      let html = '';
+      let totalMatches = 0;
+
+      const categoriesToShow =
+        state.activeCategory === 'all'
+          ? MENU_DATA
+          : MENU_DATA.filter((cat) => cat.id === state.activeCategory);
+
+      categoriesToShow.forEach((cat) => {
+        let catHtml = '';
+        let catMatches = 0;
+
+        cat.subcategories.forEach((sub) => {
+          const filteredItems = sub.items.filter((item) => {
+            if (!query) return true;
+            const hay = normalizeText(
+              `${cat.title} ${sub.title || ''} ${item.name} ${item.desc || ''} ${
+                item.variants ? item.variants.map((v) => v.label).join(' ') : ''
+              }`
+            );
+            return hay.includes(query);
+          });
+
+          if (filteredItems.length === 0) return;
+
+          catMatches += filteredItems.length;
+          totalMatches += filteredItems.length;
+
+          // Subtítulo de subcategoría
+          if (sub.title) {
+            catHtml += `
+              <h3 class="font-serif text-lg font-semibold text-burgundy/90 mt-5 mb-2.5 flex items-center gap-2">
+                <span>${escapeHtml(sub.title)}</span>
+                <span class="flex-1 h-[1px] bg-warmborder"></span>
+              </h3>
+            `;
+          }
+
+          // Cuadro informativo (ej. Vegetales ofrecidos / Sabores de helado)
+          if (sub.callout) {
+            catHtml += `
+              <div class="mb-3 bg-gold-light border border-gold/30 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-charcoal/90 leading-relaxed">
+                <span class="font-bold text-burgundy">${escapeHtml(sub.callout.label)}:</span>
+                ${escapeHtml(sub.callout.text)}
+              </div>
+            `;
+          }
+
+          // Tarjetas de productos
+          catHtml += `<div class="space-y-2.5">`;
+          filteredItems.forEach((item) => {
+            catHtml += renderItemCard(item);
+          });
+          catHtml += `</div>`;
+        });
+
+        if (catMatches > 0) {
+          html += `
+            <section id="sec-${cat.id}" class="scroll-mt-32">
+              <div class="flex items-center gap-3 mb-3">
+                <h2 class="font-serif text-2xl font-bold text-burgundy tracking-tight">
+                  ${escapeHtml(cat.title)}
+                </h2>
+                <div class="flex-1 h-[1px] bg-burgundy/20"></div>
+              </div>
+              ${catHtml}
+            </section>
+          `;
+        }
+      });
+
+      if (totalMatches === 0) {
+        html = `
+          <div class="bg-white border border-warmborder rounded-2xl p-8 text-center space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-full bg-parchment flex items-center justify-center text-burgundy">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/>
+              </svg>
+            </div>
+            <p class="font-serif text-lg font-bold text-charcoal">No encontramos resultados</p>
+            <p class="text-sm text-muted">Intenta buscar con otra palabra o explora todas las categorías.</p>
+            <button
+              type="button"
+              id="resetFiltersBtn"
+              class="mt-2 px-4 py-2 rounded-xl bg-burgundy text-white text-sm font-semibold hover:bg-burgundy-dark transition"
+            >
+              Ver toda la carta
+            </button>
+          </div>
+        `;
+      }
+
+      menuContainer.innerHTML = html;
+
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          state.activeCategory = 'all';
+          searchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          renderCategoryPills();
+          renderMenu();
+        });
+      }
+    }
+
+    /**
+     * Renderiza una tarjeta individual de producto (precio único o variantes).
+     */
+    function renderItemCard(item) {
+      // Caso 1: Producto con precio único
+      if (!item.variants) {
+        const key = item.id;
+        const qty = state.cart[key]?.qty || 0;
+        return `
+          <article class="bg-white border border-warmborder rounded-xl px-4 py-3.5 shadow-[0_1px_2px_rgba(38,32,30,0.03)] flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <h4 class="font-semibold text-[15px] text-charcoal leading-snug">${escapeHtml(item.name)}</h4>
+              ${
+                item.desc
+                  ? `<p class="text-xs sm:text-[13px] text-muted mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>`
+                  : ''
+              }
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0 pt-0.5">
+              <span class="font-bold text-[15px] text-burgundy tabular-nums">${formatCLP(item.price)}</span>
+              ${renderAddControl(key, item.name, '', item.price, qty)}
+            </div>
+          </article>
+        `;
+      }
+
+      // Caso 2: Producto con variantes (ej. Normal/Doble, 750cc/375cc, Simple/Doble)
+      const variantsHtml = item.variants
+        .map((variant, idx) => {
+          const key = `${item.id}__${idx}`;
+          const qty = state.cart[key]?.qty || 0;
+          return `
+            <div class="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-warmborder/60 first:border-t-0 first:pt-0 first:mt-0">
+              <span class="text-xs sm:text-[13px] font-medium text-muted">${escapeHtml(variant.label)}</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="font-bold text-sm sm:text-[15px] text-burgundy tabular-nums">${formatCLP(variant.price)}</span>
+                ${renderAddControl(key, item.name, variant.label, variant.price, qty)}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      return `
+        <article class="bg-white border border-warmborder rounded-xl px-4 py-3.5 shadow-[0_1px_2px_rgba(38,32,30,0.03)]">
+          <div class="mb-2.5">
+            <h4 class="font-semibold text-[15px] text-charcoal leading-snug">${escapeHtml(item.name)}</h4>
+            ${
+              item.desc
+                ? `<p class="text-xs sm:text-[13px] text-muted mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>`
+                : ''
+            }
+          </div>
+          <div class="bg-parchment/60 rounded-lg px-3 py-2 border border-warmborder/60">
+            ${variantsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Botón "+" sutil o contador compacto "- qty +" cuando el ítem ya está en el pedido.
+     */
+    function renderAddControl(key, name, variantLabel, price, qty) {
+      if (qty === 0) {
+        return `
+          <button
+            type="button"
+            data-action="add"
+            data-key="${escapeHtml(key)}"
+            data-name="${escapeHtml(name)}"
+            data-variant="${escapeHtml(variantLabel)}"
+            data-price="${price}"
+            aria-label="Agregar ${escapeHtml(name)} ${escapeHtml(variantLabel)}"
+            class="w-8 h-8 rounded-lg bg-burgundy-light text-burgundy hover:bg-burgundy hover:text-white active:scale-95 flex items-center justify-center font-bold text-lg leading-none transition"
+          >+</button>
+        `;
+      }
+
+      return `
+        <div class="inline-flex items-center bg-burgundy text-white rounded-lg overflow-hidden h-8 shadow-sm">
+          <button
+            type="button"
+            data-action="dec"
+            data-key="${escapeHtml(key)}"
+            aria-label="Quitar uno"
+            class="w-7 h-full flex items-center justify-center hover:bg-burgundy-dark active:scale-95 font-bold text-sm transition"
+          >−</button>
+          <span class="min-w-[20px] text-center text-xs font-bold tabular-nums">${qty}</span>
+          <button
+            type="button"
+            data-action="inc"
+            data-key="${escapeHtml(key)}"
+            aria-label="Agregar uno"
+            class="w-7 h-full flex items-center justify-center hover:bg-burgundy-dark active:scale-95 font-bold text-sm transition"
+          >+</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // LÓGICA DEL CARRITO / ESTIMADOR DE CUENTA
+    // =========================================================================
+    function addItem(key, name, variantLabel, price) {
+      if (state.cart[key]) {
+        state.cart[key].qty += 1;
+      } else {
+        state.cart[key] = { key, name, variantLabel, price: Number(price), qty: 1 };
+      }
+      syncUI();
+    }
+
+    function updateQty(key, delta) {
+      if (!state.cart[key]) return;
+      state.cart[key].qty += delta;
+      if (state.cart[key].qty <= 0) {
+        delete state.cart[key];
+      }
+      syncUI();
+    }
+
+    function removeItem(key) {
+      delete state.cart[key];
+      syncUI();
+    }
+
+    function clearCart() {
+      state.cart = {};
+      state.splitPeople = 1;
+      syncUI();
+      closeCartModal();
+    }
+
+    function getCartTotals() {
+      const items = Object.values(state.cart);
+      const count = items.reduce((acc, it) => acc + it.qty, 0);
+      const subtotal = items.reduce((acc, it) => acc + it.price * it.qty, 0);
+      const tip = state.includeTip ? Math.round(subtotal * 0.1) : 0;
+      const finalTotal = subtotal + tip;
+      return { items, count, subtotal, tip, finalTotal };
+    }
+
+    function renderFloatingBar() {
+      const { count, finalTotal } = getCartTotals();
+      floatingCount.textContent = count;
+      floatingTotal.textContent = formatCLP(finalTotal);
+
+      if (count > 0) {
+        floatingBar.classList.remove('translate-y-28', 'opacity-0');
+        floatingBar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        floatingBar.classList.add('translate-y-28', 'opacity-0');
+        floatingBar.classList.remove('translate-y-0', 'opacity-100');
+      }
+    }
+
+    function renderCartModal() {
+      const { items, subtotal, tip, finalTotal } = getCartTotals();
+
+      if (items.length === 0) {
+        cartItemsList.innerHTML = `
+          <div class="text-center py-8 text-muted text-sm">
+            Tu lista está vacía. Agrega platos o tragos con el botón <strong class="text-burgundy">+</strong>.
+          </div>
+        `;
+      } else {
+        cartItemsList.innerHTML = items
+          .map(
+            (it) => `
+            <div class="bg-white border border-warmborder rounded-xl p-3 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <p class="font-semibold text-sm text-charcoal leading-snug">
+                  ${escapeHtml(it.name)}
+                  ${it.variantLabel ? `<span class="text-xs font-normal text-muted">(${escapeHtml(it.variantLabel)})</span>` : ''}
+                </p>
+                <p class="text-xs text-burgundy font-bold mt-0.5 tabular-nums">
+                  ${formatCLP(it.price * it.qty)}
+                  <span class="text-muted font-normal">${it.qty > 1 ? `· ${formatCLP(it.price)} c/u` : ''}</span>
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center bg-parchment border border-warmborder rounded-lg h-8">
+                  <button
+                    type="button"
+                    data-cart-action="dec"
+                    data-key="${escapeHtml(it.key)}"
+                    aria-label="Disminuir"
+                    class="w-7 h-full flex items-center justify-center font-bold text-charcoal hover:text-burgundy"
+                  >−</button>
+                  <span class="min-w-[20px] text-center text-xs font-bold tabular-nums">${it.qty}</span>
+                  <button
+                    type="button"
+                    data-cart-action="inc"
+                    data-key="${escapeHtml(it.key)}"
+                    aria-label="Aumentar"
+                    class="w-7 h-full flex items-center justify-center font-bold text-charcoal hover:text-burgundy"
+                  >+</button>
+                </div>
+                <button
+                  type="button"
+                  data-cart-action="remove"
+                  data-key="${escapeHtml(it.key)}"
+                  aria-label="Eliminar producto"
+                  class="w-8 h-8 rounded-lg text-muted hover:text-burgundy hover:bg-burgundy-light flex items-center justify-center transition"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-9 0h10"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      cartSubtotal.textContent = formatCLP(subtotal);
+      cartTip.textContent = formatCLP(tip);
+      cartFinalTotal.textContent = formatCLP(finalTotal);
+      splitCount.textContent = state.splitPeople;
+      const perPerson = state.splitPeople > 0 ? Math.ceil(finalTotal / state.splitPeople) : finalTotal;
+      perPersonAmount.textContent = `${formatCLP(perPerson)} por persona`;
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      cartModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartModal() {
+      cartModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function syncUI() {
+      renderMenu();
+      renderFloatingBar();
+      if (!cartModal.classList.contains('hidden')) {
+        renderCartModal();
+      }
+    }
+
+    // =========================================================================
+    // EVENTOS
+    // =========================================================================
+
+    // Búsqueda en tiempo real
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderMenu();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderMenu();
+    });
+
+    // Selección de categoría
+    categoryPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-cat]');
+      if (!btn) return;
+      state.activeCategory = btn.dataset.cat;
+      renderCategoryPills();
+      renderMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Botones +, -, en tarjetas del menú
+    menuContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const { action, key, name, variant, price } = btn.dataset;
+      if (action === 'add') {
+        addItem(key, name, variant, price);
+      } else if (action === 'inc') {
+        updateQty(key, 1);
+      } else if (action === 'dec') {
+        updateQty(key, -1);
+      }
+    });
+
+    // Controles dentro del modal del carrito
+    cartItemsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-cart-action]');
+      if (!btn) return;
+      const { cartAction, key } = btn.dataset;
+      if (cartAction === 'inc') updateQty(key, 1);
+      if (cartAction === 'dec') updateQty(key, -1);
+      if (cartAction === 'remove') removeItem(key);
+    });
+
+    openCartBtn.addEventListener('click', openCartModal);
+    closeCartBtn.addEventListener('click', closeCartModal);
+    continueBrowsingBtn.addEventListener('click', closeCartModal);
+    cartBackdrop.addEventListener('click', closeCartModal);
+
+    tipToggle.addEventListener('change', (e) => {
+      state.includeTip = e.target.checked;
+      renderFloatingBar();
+      renderCartModal();
+    });
+
+    splitMinusBtn.addEventListener('click', () => {
+      if (state.splitPeople > 1) {
+        state.splitPeople -= 1;
+        renderCartModal();
+      }
+    });
+
+    splitPlusBtn.addEventListener('click', () => {
+      if (state.splitPeople < 30) {
+        state.splitPeople += 1;
+        renderCartModal();
+      }
+    });
+
+    clearCartBtn.addEventListener('click', clearCart);
+
+    // Cerrar modal con tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !cartModal.classList.contains('hidden')) {
+        closeCartModal();
+      }
+    });
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    renderCategoryPills();
+    renderMenu();
+    renderFloatingBar();
+  </script>
+</body>
+</html>
