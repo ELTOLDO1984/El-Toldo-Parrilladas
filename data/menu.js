@@ -112,12 +112,6 @@ const MENU_DATA = [
         title: 'Especialidades de la casa (Tragos)',
         items: [
           {
-            id: 'tr-terremoto',
-            name: 'Terremoto 500 cc',
-            desc: 'Helado piña con pipeño de Chillán y granadina',
-            price: 8500,
-          },
-          {
             id: 'tr-borgona-500',
             name: 'Borgoña / Clery 500 cc',
             desc: 'Frutilla o Chirimoya (temporada)',
@@ -128,6 +122,12 @@ const MENU_DATA = [
             name: 'Borgoña / Clery 1 litro',
             desc: 'Frutilla o Chirimoya (temporada)',
             price: 15500,
+          },
+          {
+            id: 'tr-terremoto',
+            name: 'Terremoto 500 cc',
+            desc: 'Helado piña con pipeño de Chillán y granadina',
+            price: 8500,
           },
         ],
       },
