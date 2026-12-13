@@ -419,7 +419,7 @@ const MENU_DATA = [
           { id: 'cf-filete-medallon', name: 'Filete medallón 300 g', price: 18500 },
           { id: 'cf-filete-champinon', name: 'Filete Champiñón', price: 20500 },
           { id: 'cf-filete-pobre', name: 'Filete a lo pobre', price: 20500 },
-          { id: 'cf-porterhouse', name: 'Porterhouse 500 g',desc:"Pedazo de carne dividido por u  hueso en forma en "T"", price: 23500 },
+          { id: 'cf-porterhouse', name: 'Porterhouse 500 g', price: 23500 },
           { id: 'cf-fierrito', name: 'Fierrito (Liso)', price: 15500 },
           { id: 'cf-escalopa-milanesa', name: 'Escalopa milanesa (Liso)', price: 15500 },
           { id: 'cf-escalopa-kaiser', name: 'Escalopa Kaiser (Liso)', price: 18500 },
