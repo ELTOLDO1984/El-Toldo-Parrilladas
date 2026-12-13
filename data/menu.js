@@ -298,30 +298,7 @@ const MENU_DATA = [
           },
         ],
       },
-      {
-        title: 'Especialidades en vino',
-        items: [
-          {
-            id: 've-borgona-500',
-            name: 'Borgoña / Clery 500 cc',
-            desc: 'Frutilla y Chirimoya (temporada)',
-            price: 8500,
-          },
-          {
-            id: 've-borgona-1l',
-            name: 'Borgoña / Clery 1 litro',
-            desc: 'Frutilla y Chirimoya (temporada)',
-            price: 15500,
-          },
-          {
-            id: 've-terremoto',
-            name: 'Terremoto 500 cc',
-            desc: 'Helado piña al agua y pipeño de Chillán',
-            price: 8500,
-          },
-        ],
-      },
-    ],
+    ]
   },
 
   // 2. ENTRADAS, ENSALADAS Y ACOMPAÑAMIENTOS
